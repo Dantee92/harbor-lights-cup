@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Harbor Lights Cup — 5-a-side soccer</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: #060c18;
+    color: #e2e8f0;
+    font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    min-height: 100%;
+  }
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 12px;
+  }
+  #stage { position: relative; width: min(1280px, 100%); }
+  canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 12px;
+    box-shadow: 0 12px 48px rgba(0, 0, 0, 0.55);
+    touch-action: none;
+    background: #0b1526;
+  }
+  .big-btn {
+    position: absolute;
+    left: 50%;
+    top: 62%;
+    transform: translate(-50%, -50%);
+    padding: 14px 42px;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    color: #06281f;
+    background: #ffe66d;
+    border: none;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+  }
+  .big-btn:hover { background: #ffef9e; }
+  .big-btn:active { transform: translate(-50%, -50%) scale(0.97); }
+  #again-btn { top: 68%; }
+  #touch-bar {
+    display: none;
+    gap: 10px;
+    margin-top: 12px;
+    width: 100%;
+    justify-content: center;
+  }
+  #touch-bar.touch-live { display: flex; }
+  .touch-btn {
+    flex: 1;
+    max-width: 150px;
+    padding: 16px 8px;
+    font-size: 16px;
+    font-weight: 800;
+    color: #e2e8f0;
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 12px;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  .touch-btn:active { background: rgba(255, 230, 109, 0.35); }
+  #btn-shoot { background: rgba(245, 130, 32, 0.35); }
+  #btn-sprint { background: rgba(18, 181, 165, 0.30); }
+  .hint {
+    margin-top: 10px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    text-align: center;
+  }
+  @media (pointer: coarse) {
+    #touch-bar { display: flex; }
+  }
+</style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="game" width="1280" height="720"></canvas>
+    <button id="kickoff-btn" class="big-btn" type="button">KICK OFF</button>
+    <button id="again-btn" class="big-btn" type="button" hidden>PLAY AGAIN</button>
+  </div>
+  <div id="touch-bar">
+    <button id="btn-pass" class="touch-btn" type="button">PASS</button>
+    <button id="btn-shoot" class="touch-btn" type="button">SHOOT</button>
+    <button id="btn-sprint" class="touch-btn" type="button">SPRINT</button>
+    <button id="btn-switch" class="touch-btn" type="button">SWITCH</button>
+  </div>
+  <div class="hint">WASD / arrows move &middot; Space pass &middot; X shoot &middot; Shift sprint &middot; Q switch &middot; R restart &middot; M mute</div>
+  <script src="src/config.js" type="module"></script>
+  <script src="src/random.js" type="module"></script>
+  <script src="src/input.js" type="module"></script>
+  <script src="src/audio.js" type="module"></script>
+  <script src="src/world.js" type="module"></script>
+  <script src="src/render.js" type="module"></script>
+  <script src="src/shots.js" type="module"></script>
+  <script src="src/main.js" type="module"></script>
+</body>
+</html>
